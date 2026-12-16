@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Begin Trucking AI Dispatch Line – Live Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1f8fe0;--brand2:#0f6fb8;--ink:#14171c;--muted:#5b616b;--line:#e3e8ef;--soft:#f3f8fd;--ok:#0f8a5f;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:center;padding:16px}
+header img{height:34px;width:auto}
+.hero{background:linear-gradient(160deg,#f7fbff,#e6f1fb);border-bottom:1px solid var(--line)}
+.hero .wrap{padding:40px 16px 36px;text-align:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2);font-weight:600;margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 8px;color:var(--ink);line-height:1.2}
+h1 span{color:var(--brand)}
+.sub{color:var(--muted);max-width:620px;margin:0 auto 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;max-width:520px;margin:0 auto;box-shadow:0 10px 30px rgba(15,111,184,.10)}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.voices label{border:1px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;font-size:13px;line-height:1.3;transition:.15s}
+.voices input{display:none}
+.voices input:checked + span{color:var(--brand2);font-weight:600}
+.voices label:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.voices small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.orb{width:116px;height:116px;border-radius:50%;margin:6px auto 16px;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f8fe0 55%,#0b4f86);box-shadow:0 0 0 0 rgba(31,143,224,.35);transition:transform .2s}
+.orb.live{animation:pulse 1.6s infinite}
+.orb.speaking{transform:scale(1.08)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,143,224,.45)}70%{box-shadow:0 0 0 22px rgba(31,143,224,0)}100%{box-shadow:0 0 0 0 rgba(31,143,224,0)}}
+button.call{width:100%;border:0;border-radius:999px;padding:15px 18px;font:600 16px Poppins,sans-serif;color:#fff;background:var(--brand);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .1s}
+button.call:active{transform:scale(.98)}
+button.call svg{width:20px;height:20px;flex:none}
+button.call.end{background:#b42318}
+button.call:disabled{opacity:.6;cursor:wait}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.orb.connecting{animation:breathe 1.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.92);opacity:.75}}
+.status{margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
+.status.err{color:#b42318}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
+.limit{margin-top:14px;font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px;text-align:left}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:22px;color:var(--ink);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.box b{display:block;margin-bottom:4px}
+.box p{margin:0;color:var(--muted);font-size:14px}
+ul.try{margin:0;padding-left:18px;color:var(--muted)}
+ul.try li{margin:4px 0}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.voices{grid-template-columns:1fr}header img{height:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/begintrucking-logo.png" alt="Begin Trucking"></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="tag">Live sample for Begin Trucking</div>
+  <h1>Talk to your <span>AI dispatch line</span></h1>
+  <p class="sub">This is what a carrier hears when they call Begin Trucking. Press the button, allow the microphone, and talk to it like an owner-operator looking for a dispatcher.</p>
+
+  <div class="card">
+    <div class="voices" role="radiogroup" aria-label="Choose a voice">
+      <label><input type="radio" name="voice" value="UgBBYS2sOqTuMpoF3BR0" data-name="Mark" checked><span>Mark<small>Natural &amp; easygoing</small></span></label>
+      <label><input type="radio" name="voice" value="g6xIsTj2HwM6VR4iXFCw" data-name="Jessica"><span>Jessica<small>Friendly &amp; upbeat</small></span></label>
+      <label><input type="radio" name="voice" value="Cz0K1kOv9tD8l0b5Qu53" data-name="Jon"><span>Jon<small>Deep &amp; relaxed</small></span></label>
+    </div>
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <button class="call" id="callBtn"></button>
+    <div class="status" id="status">Ready when you are.</div>
+    <div class="limit">
+      <b>Sample limit:</b> each call ends automatically after <b>4 minutes</b>, and the sample allows a limited number of calls per day. Works best in Chrome or Safari, with headphones or in a quiet room.
+    </div>
+  </div>
+</div></div>
+
+<main class="wrap">
+<section>
+  <h2>Things to try</h2>
+  <ul class="try">
+    <li>Say you just got your MC authority and need your first loads.</li>
+    <li>Tell it your truck: dry van, reefer, flatbed, step deck, power only or hotshot.</li>
+    <li>Ask what the dispatch service covers: paperwork, broker setup packets, invoicing, detention.</li>
+    <li>Ask about factoring, or what reefer is paying per mile right now.</li>
+    <li>Ask for a callback from a dispatcher tomorrow afternoon.</li>
+  </ul>
+  <p class="note">The assistant uses Begin Trucking's own website information. It never promises specific loads or earnings, and it hands real rate and pricing talk to a dispatcher on the callback.</p>
+</section>
+
+<section>
+  <h2>What it does for Begin Trucking</h2>
+  <div class="grid">
+    <div class="box"><b>Answers every call, 24/7</b><p>No missed calls after hours or while dispatchers are busy on the phone with brokers.</p></div>
+    <div class="box"><b>Sounds like a real dispatcher</b><p>Natural American voices that talk trucking: lanes, MC numbers, rate per mile, setup packets.</p></div>
+    <div class="box"><b>Qualifies every carrier</b><p>Captures truck type, fleet size, authority age, home base and lanes before a dispatcher ever picks up.</p></div>
+    <div class="box"><b>Books the callback</b><p>Confirms name, number and a good time, so the dispatcher calls a warm lead ready to sign up.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>Live sample prepared for Begin Trucking</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.28.0/dist/lib.iife.js"></script>
+<script>
+const AGENT_ID = "agent_5601m9ywmjcbeq0trzpzke80madq";
+const MAX_SECONDS = 240;
+const btn = document.getElementById('callBtn'), statusEl = document.getElementById('status'), orb = document.getElementById('orb');
+let conv = null, timer = null, started = 0, tick = null;
+
+const ICON_CALL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const ICON_END = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+function setBtn(state){
+  if (state === 'idle'){ btn.innerHTML = ICON_CALL + '<span>Start call</span>'; btn.classList.remove('end'); btn.disabled = false; }
+  if (state === 'connecting'){ btn.innerHTML = '<span class="spin"></span><span>Connecting…</span>'; btn.disabled = true; }
+  if (state === 'live'){ btn.innerHTML = ICON_END + '<span>End call</span>'; btn.classList.add('end'); btn.disabled = false; }
+}
+setBtn('idle');
+function setStatus(t, err){ statusEl.classList.toggle('err', !!err); statusEl.innerHTML = t; }
+function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+function resetUI(msg, isErr){
+  clearTimeout(timer); clearInterval(tick); conv = null;
+  setBtn('idle');
+  orb.classList.remove('live','speaking','connecting');
+  document.querySelectorAll('input[name=voice]').forEach(i => i.disabled = false);
+  setStatus(msg || 'Call ended. You can start another one.', isErr);
+}
+
+async function startCall(){
+  started = 0; setBtn('connecting'); orb.classList.add('connecting');
+  setStatus('Connecting… please allow the microphone if asked.');
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    const picked = document.querySelector('input[name=voice]:checked');
+    conv = await ElevenLabsClient.Conversation.startSession({
+      agentId: AGENT_ID,
+      connectionType: 'websocket',
+      overrides: { tts: { voiceId: picked.value } },
+      dynamicVariables: { agent_name: picked.dataset.name },
+      onConnect: () => {
+        started = Date.now();
+        setBtn('live');
+        orb.classList.remove('connecting'); orb.classList.add('live');
+        document.querySelectorAll('input[name=voice]').forEach(i => i.disabled = true);
+        setStatus('<span class="dot"></span>Connected · say hello');
+        tick = setInterval(() => { const s = Math.round((Date.now()-started)/1000); setStatus('<span class="dot"></span>Connected · ' + fmt(s) + ' / ' + fmt(MAX_SECONDS)); }, 1000);
+        timer = setTimeout(() => endCall('Time limit reached for this call (4 minutes).'), MAX_SECONDS*1000);
+      },
+      onDisconnect: (d) => {
+        const quick = !started || (Date.now() - started) < 3000;
+        if (d && d.reason === 'error') resetUI('The call could not continue: ' + (d.message || 'connection error') + '. Please try again.', true);
+        else if (quick && d && d.reason === 'agent') resetUI('The sample has reached its call limit for today. Please try again tomorrow.', true);
+        else resetUI();
+      },
+      onError: (e) => { console.error(e); resetUI('Something went wrong: ' + (e && e.message ? e.message : e) + '. Please try again.', true); },
+      onModeChange: ({ mode }) => orb.classList.toggle('speaking', mode === 'speaking')
+    });
+  } catch (e) {
+    console.error(e);
+    resetUI(e && e.name === 'NotAllowedError' ? 'Microphone access is needed for the call. Please allow it and try again.' : 'Could not connect. Please try again in a moment.', true);
+  }
+}
+
+async function endCall(msg){
+  const c = conv; conv = null;
+  try { if (c) await c.endSession(); } catch (e) {}
+  resetUI(msg);
+}
+
+btn.addEventListener('click', () => conv ? endCall() : startCall());
+</script>
+</body>
+</html>
