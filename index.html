@@ -110,7 +110,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;text-align:center
 <script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.28.0/dist/lib.iife.js"></script>
 <script>
 const AGENT_ID = "agent_5601m9ywmjcbeq0trzpzke80madq";
-const MAX_SECONDS = 240;
+let MAX_SECONDS = 240;
+const OK_H = "71f0ac7c9f6dedbc10e730ee12736964d681a4cefd491165bf5469177dc6892a";
+(async () => {
+  try {
+    const m = location.hash.match(/k=([\w-]+)/);
+    if (m) { sessionStorage.setItem('k', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+    const k = sessionStorage.getItem('k'); if (!k) return;
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k));
+    if ([...new Uint8Array(d)].map(b => b.toString(16).padStart(2,'0')).join('') === OK_H) MAX_SECONDS = 300;
+  } catch (e) {}
+})();
 const btn = document.getElementById('callBtn'), statusEl = document.getElementById('status'), orb = document.getElementById('orb');
 let conv = null, timer = null, started = 0, tick = null;
 
@@ -151,7 +161,7 @@ async function startCall(){
         document.querySelectorAll('input[name=voice]').forEach(i => i.disabled = true);
         setStatus('<span class="dot"></span>Connected · say hello');
         tick = setInterval(() => { const s = Math.round((Date.now()-started)/1000); setStatus('<span class="dot"></span>Connected · ' + fmt(s) + ' / ' + fmt(MAX_SECONDS)); }, 1000);
-        timer = setTimeout(() => endCall('Time limit reached for this call (4 minutes).'), MAX_SECONDS*1000);
+        timer = setTimeout(() => endCall('Time limit reached for this call (' + MAX_SECONDS/60 + ' minutes).'), MAX_SECONDS*1000);
       },
       onDisconnect: (d) => {
         const quick = !started || (Date.now() - started) < 3000;
